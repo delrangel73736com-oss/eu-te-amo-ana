@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Eu te amo Ana</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+      height: 100vh;
+      overflow: hidden;
+      background: linear-gradient(135deg, #f8cdda, #fbd3e9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: white;
+    }
+
+    /* Bananas no fundo */
+    .banana {
+      position: absolute;
+      font-size: 40px;
+      opacity: 0.15;
+      animation: cair 12s linear infinite;
+    }
+
+    @keyframes cair {
+      from {
+        transform: translateY(-100px) translateX(0);
+      }
+      to {
+        transform: translateY(110vh) translateX(100px);
+      }
+    }
+
+    /* Conteúdo principal */
+    .container {
+      position: relative;
+      z-index: 2;
+      background: rgba(255, 255, 255, 0.15);
+      padding: 40px 60px;
+      border-radius: 25px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 0 40px rgba(255,255,255,0.3);
+    }
+
+    h1 {
+      font-size: 3.2em;
+      margin-bottom: 15px;
+    }
+
+    .heart {
+      font-size: 4em;
+      color: white;
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+      100% { transform: scale(1); }
+    }
+
+    .time {
+      margin-top: 20px;
+      font-size: 1.1em;
+      opacity: 0.9;
+    }
+
+    .footer {
+      margin-top: 25px;
+      font-size: 0.9em;
+      opacity: 0.8;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Bananas -->
+  <script>
+    for (let i = 0; i < 20; i++) {
+      const banana = document.createElement("div");
+      banana.className = "banana";
+      banana.innerText = "🍌";
+      banana.style.left = Math.random() * 100 + "vw";
+      banana.style.animationDuration = (8 + Math.random() * 8) + "s";
+      document.body.appendChild(banana);
+    }
+  </script>
+
+  <!-- Conteúdo -->
+  <div class="container">
+    <h1>Eu te amo Ana</h1>
+    <div class="heart">🤍</div>
+
+    <div class="time" id="time"></div>
+
+    <div class="footer">
+      feito por Eduardo
+    </div>
+  </div>
+
+  <!-- Relógio -->
+  <script>
+    function atualizarHora() {
+      const agora = new Date();
+      const dia = agora.toLocaleDateString('pt-BR', {
+        weekday: 'long',
+        day: '2-digit',
+        month: '2-digit',
+        year: 'numeric'
+      });
+      const hora = agora.toLocaleTimeString('pt-BR');
+      document.getElementById("time").innerText = dia + " • " + hora;
+    }
+
+    setInterval(atualizarHora, 1000);
+    atualizarHora();
+  </script>
+
+</body>
+</html>
